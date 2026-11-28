@@ -1,0 +1,9 @@
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.csproj.AssemblyReference.cache
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.AssemblyInfoInputs.cache
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.AssemblyInfo.cs
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.csproj.CoreCompileInputs.cache
+C:\Users\owen2\Downloads\SelfTrackler\bin\Release\SelfTrackler.dll
+C:\Users\owen2\Downloads\SelfTrackler\bin\Release\SelfTrackler.pdb
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.dll
+C:\Users\owen2\Downloads\SelfTrackler\obj\Release\SelfTrackler.pdb

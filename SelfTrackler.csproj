@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SelfTrackler - BepInEx 5 plugin for Gorilla Tag (PC).
+    Build:   dotnet build -c Release
+    Deploy:  dotnet build -c Release -p:DeployToGame=true
+    Override the game location with -p:GamePath="X:\path\to\Gorilla Tag"
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>SelfTrackler</AssemblyName>
+    <RootNamespace>SelfTrackler</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.0.0</Version>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>portable</DebugType>
+    <NoWarn>$(NoWarn);CS0649;CS0414;MSB3277</NoWarn>
+    <GamePath Condition="'$(GamePath)' == ''">D:\SteamLibrary\steamapps\common\Gorilla Tag</GamePath>
+    <ManagedPath>$(GamePath)\Gorilla Tag_Data\Managed</ManagedPath>
+    <BepInExPath>$(GamePath)\BepInEx</BepInExPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+  </ItemGroup>
+
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <!-- Base class libraries shipped with the game (Unity Mono profile) -->
+    <Reference Include="mscorlib" HintPath="$(ManagedPath)\mscorlib.dll" />
+    <Reference Include="netstandard" HintPath="$(ManagedPath)\netstandard.dll" />
+    <Reference Include="System" HintPath="$(ManagedPath)\System.dll" />
+    <Reference Include="System.Core" HintPath="$(ManagedPath)\System.Core.dll" />
+    <Reference Include="System.Net.Http" HintPath="$(ManagedPath)\System.Net.Http.dll" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedPath)\Newtonsoft.Json.dll" />
+
+    <!-- BepInEx -->
+    <Reference Include="BepInEx" HintPath="$(BepInExPath)\core\BepInEx.dll" />
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine" HintPath="$(ManagedPath)\UnityEngine.dll" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedPath)\UnityEngine.CoreModule.dll" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(ManagedPath)\UnityEngine.IMGUIModule.dll" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(ManagedPath)\UnityEngine.InputLegacyModule.dll" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(ManagedPath)\UnityEngine.TextRenderingModule.dll" />
+    <Reference Include="Unity.InputSystem" HintPath="$(ManagedPath)\Unity.InputSystem.dll" />
+
+    <!-- Gorilla Tag / Photon -->
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedPath)\Assembly-CSharp.dll" />
+    <Reference Include="PhotonUnityNetworking" HintPath="$(ManagedPath)\PhotonUnityNetworking.dll" />
+    <Reference Include="PhotonRealtime" HintPath="$(ManagedPath)\PhotonRealtime.dll" />
+    <Reference Include="Photon3Unity3D" HintPath="$(ManagedPath)\Photon3Unity3D.dll" />
+  </ItemGroup>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true' And Exists('$(BepInExPath)\plugins')">
+    <MakeDir Directories="$(BepInExPath)\plugins\SelfTrackler" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExPath)\plugins\SelfTrackler" />
+    <Message Importance="high" Text="SelfTrackler deployed to $(BepInExPath)\plugins\SelfTrackler" />
+  </Target>
+
+</Project>

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\owen2\\Downloads\\SelfTrackler\\tests\\SelfTrackler.Tests\\SelfTrackler.Tests.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\owen2\\Downloads\\SelfTrackler\\tests\\SelfTrackler.Tests\\SelfTrackler.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\owen2\\Downloads\\SelfTrackler\\tests\\SelfTrackler.Tests\\SelfTrackler.Tests.csproj",
+        "projectName": "SelfTrackler.Tests",
+        "projectPath": "C:\\Users\\owen2\\Downloads\\SelfTrackler\\tests\\SelfTrackler.Tests\\SelfTrackler.Tests.csproj",
+        "packagesPath": "C:\\Users\\owen2\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\owen2\\Downloads\\SelfTrackler\\tests\\SelfTrackler.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\owen2\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "framework": "net472",
+            "targetAlias": "net472",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net472": {
+          "framework": "net472",
+          "targetAlias": "net472",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401\\RuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x86": {
+          "#import": []
+        }
+      }
+    }
+  }
+}
